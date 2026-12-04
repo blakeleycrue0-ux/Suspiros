@@ -14,9 +14,10 @@
     });
   }
 
-  /* Cookie notice */
+  /* Cookie notice (accept or decline; declining stops saving the language choice) */
   var cookieBanner = document.getElementById('cookieBanner');
   var cookieAccept = document.getElementById('cookieAccept');
+  var cookieDecline = document.getElementById('cookieDecline');
   if (cookieBanner && cookieAccept) {
     try {
       if (!localStorage.getItem('suspiros-cookie-ack')) {
@@ -26,11 +27,16 @@
         }, 1200);
       }
     } catch (err) {}
-    cookieAccept.addEventListener('click', function () {
+    var closeCookie = function (choice) {
       cookieBanner.classList.remove('is-visible');
       document.body.classList.remove('cookie-open');
-      try { localStorage.setItem('suspiros-cookie-ack', '1'); } catch (err) {}
-    });
+      try {
+        localStorage.setItem('suspiros-cookie-ack', choice);
+        if (choice === 'no') localStorage.removeItem('suspiros-lang');
+      } catch (err) {}
+    };
+    cookieAccept.addEventListener('click', function () { closeCookie('1'); });
+    if (cookieDecline) cookieDecline.addEventListener('click', function () { closeCookie('no'); });
   }
 
   /* Floating CTA visibility */
