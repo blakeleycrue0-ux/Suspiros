@@ -4,8 +4,6 @@ var I18N = {
     'aria.menu': 'Open menu',
     'aria.close': 'Close',
     'page.back': 'Back to Home',
-    'announcement.text': 'Opening Early 2027 — send your confidential enquiry online today',
-    'announcement.cta': 'Send an enquiry →',
     'nav.about': 'About',
     'nav.program': 'Programme',
     'nav.team': 'Team',
@@ -16,6 +14,16 @@ var I18N = {
     'nav.book': 'Book Assessment',
     'nav.emergency': 'Emergency Help',
 
+    'home.slide1.title': 'It’s not your fault',
+    'home.slide1.sub': 'Addiction is an illness, not a failing, and it can be treated. Asking for help is the first brave step.',
+    'home.slide2.title': 'Breathe again',
+    'home.slide2.sub': 'Every day is a new chance to begin again, and you don’t have to figure it all out today.',
+    'home.slide3.title': 'You are not alone',
+    'home.slide3.sub': 'There is always a hand ready to hold yours, and a team that understands what you are going through.',
+    'home.slide4.title': 'There is a way back',
+    'home.slide4.sub': 'One step, one day, one decision at a time. Recovery is built slowly, and we will walk it with you.',
+    'home.slide5.title': 'Freedom is possible',
+    'home.slide5.sub': 'Take back the life you deserve, with calm, support and the time you need to heal.',
     'home.hero.title': 'Private Drug & Alcohol Rehabilitation Centre in Mallorca',
     'home.hero.sub': 'Confidential residential treatment combining medical supervision, therapeutic care and personalised recovery programmes.',
     'home.hero.cta': 'Book a Confidential Assessment',
@@ -316,16 +324,16 @@ var I18N = {
     'emergency.ukLabel': 'UK & Ireland — Samaritans',
     'emergency.usLabel': 'USA — SAMHSA Helpline',
     'emergency.footnote': 'If you or someone else is in immediate danger, call your local emergency number.',
-    'cookie.text': 'We use a small amount of local storage to remember your language choice and improve your visit. No personal data is sold or shared.',
-    'cookie.accept': 'Got it'
+    'cookie.title': 'A quick, honest note',
+    'cookie.text': 'We only save your language choice so the site feels familiar when you come back. No tracking, no ads, nothing sold. Your call.',
+    'cookie.accept': 'Sounds good',
+    'cookie.decline': 'No, thanks'
   },
   es: {
     'aria.skip': 'Saltar al contenido',
     'aria.menu': 'Abrir menú',
     'aria.close': 'Cerrar',
     'page.back': 'Volver al Inicio',
-    'announcement.text': 'Apertura a Principios de 2027 — envía hoy tu consulta confidencial online',
-    'announcement.cta': 'Enviar consulta →',
     'nav.about': 'Quiénes Somos',
     'nav.program': 'Programa',
     'nav.team': 'Equipo',
@@ -336,6 +344,16 @@ var I18N = {
     'nav.book': 'Reservar Valoración',
     'nav.emergency': 'Ayuda Urgente',
 
+    'home.slide1.title': 'No es tu culpa',
+    'home.slide1.sub': 'La adicción es una enfermedad, no un fallo, y tiene tratamiento. Pedir ayuda es el primer paso valiente.',
+    'home.slide2.title': 'Respira de nuevo',
+    'home.slide2.sub': 'Cada día es una nueva oportunidad para empezar otra vez, y no tienes que resolverlo todo hoy.',
+    'home.slide3.title': 'No estás solo',
+    'home.slide3.sub': 'Siempre hay una mano dispuesta a sostener la tuya y un equipo que entiende por lo que estás pasando.',
+    'home.slide4.title': 'Hay un camino de vuelta',
+    'home.slide4.sub': 'Un paso, un día, una decisión a la vez. La recuperación se construye poco a poco y la recorremos contigo.',
+    'home.slide5.title': 'La libertad es posible',
+    'home.slide5.sub': 'Recupera la vida que mereces, con calma, apoyo y el tiempo que necesites para sanar.',
     'home.hero.title': 'Centro Privado de Rehabilitación para Adicciones a Drogas y Alcohol en Mallorca',
     'home.hero.sub': 'Tratamiento residencial confidencial que combina supervisión médica, cuidado terapéutico y programas de recuperación personalizados.',
     'home.hero.cta': 'Reserva una Valoración Confidencial',
@@ -636,8 +654,10 @@ var I18N = {
     'emergency.ukLabel': 'Reino Unido e Irlanda — Samaritans',
     'emergency.usLabel': 'EE. UU. — Línea SAMHSA',
     'emergency.footnote': 'Si tú o alguien más está en peligro inmediato, llama al número de emergencias local.',
-    'cookie.text': 'Usamos una pequeña cantidad de almacenamiento local para recordar tu idioma y mejorar tu visita. No vendemos ni compartimos datos personales.',
-    'cookie.accept': 'Entendido'
+    'cookie.title': 'Una nota rápida y sincera',
+    'cookie.text': 'Solo guardamos tu idioma para que la web te resulte familiar cuando vuelvas. Sin rastreo, sin anuncios, nada se vende. Tú decides.',
+    'cookie.accept': 'Me parece bien',
+    'cookie.decline': 'No, gracias'
   }
 };
 
@@ -659,7 +679,7 @@ function applyLang(lang) {
   document.querySelectorAll('.lang-toggle button').forEach(function (btn) {
     btn.classList.toggle('is-active', btn.getAttribute('data-lang') === lang);
   });
-  try { localStorage.setItem('suspiros-lang', lang); } catch (err) {}
+  try { if (localStorage.getItem('suspiros-cookie-ack') !== 'no') localStorage.setItem('suspiros-lang', lang); } catch (err) {}
 }
 
 document.addEventListener('DOMContentLoaded', function () {
