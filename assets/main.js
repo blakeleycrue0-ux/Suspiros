@@ -112,6 +112,15 @@
   /* Hero slider */
   var slider = document.getElementById('heroSlider');
   if (slider) {
+    /* Phone status bar follows the page: dark over the hero photo, light once scrolled past it */
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      var syncTheme = function () {
+        themeMeta.setAttribute('content', slider.getBoundingClientRect().bottom > 60 ? '#2f332d' : '#FAF9F5');
+      };
+      window.addEventListener('scroll', syncTheme, { passive: true });
+      syncTheme();
+    }
     var slides = slider.querySelectorAll('.hero-slide');
     var dots = slider.querySelectorAll('.hero-dot');
     var current = 0, timer = null;
