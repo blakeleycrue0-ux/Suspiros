@@ -121,7 +121,15 @@
         themeMeta.setAttribute('content', tone);
         /* Colour behind the phone's status and toolbar areas, so no cream strip shows over the photo */
         document.documentElement.style.backgroundColor = tone;
+        document.documentElement.style.setProperty('--edge', tone);
       };
+      /* Thin fixed strips at the top and bottom edges: iOS Safari tints its bars from these */
+      ['top', 'bottom'].forEach(function (side) {
+        var strip = document.createElement('div');
+        strip.className = 'edge-tint edge-tint-' + side;
+        strip.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(strip);
+      });
       window.addEventListener('scroll', syncTheme, { passive: true });
       syncTheme();
     }
