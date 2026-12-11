@@ -66,6 +66,11 @@
   }
 
   /* Reveal on scroll */
+  document.querySelectorAll('.property-grid.reveal, .faq-list.reveal, .opening-options').forEach(function (el) {
+    if (!el.classList.contains('reveal')) return;
+    el.classList.add('stagger');
+    Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--i', i); });
+  });
   var revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {
@@ -197,7 +202,10 @@
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (res) {
           /* Success only if FormSubmit explicitly confirms it */
-          if (!response.ok || !(res.success === true || res.success === 'true')) throw new Error('Form submission failed');
+          if (!response.ok || !(res.success === true || res.success === 'true')) {
+            if (window.console) console.error('Enquiry form: delivery not confirmed', response.status, res && res.message);
+            throw new Error('Form submission failed');
+          }
         });
       }).then(function () {
         form.style.display = 'none';
