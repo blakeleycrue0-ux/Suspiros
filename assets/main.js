@@ -116,7 +116,11 @@
     var themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
       var syncTheme = function () {
-        themeMeta.setAttribute('content', slider.getBoundingClientRect().bottom > 60 ? '#2f332d' : '#FAF9F5');
+        var overHero = slider.getBoundingClientRect().bottom > 60;
+        var tone = overHero ? '#2f332d' : '#FAF9F5';
+        themeMeta.setAttribute('content', tone);
+        /* Colour behind the phone's status and toolbar areas, so no cream strip shows over the photo */
+        document.documentElement.style.backgroundColor = tone;
       };
       window.addEventListener('scroll', syncTheme, { passive: true });
       syncTheme();
