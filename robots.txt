@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://suspirosrehab.com/sitemap.xml
+Disallow: /
