@@ -202,7 +202,8 @@
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (res) {
           /* Success only if FormSubmit explicitly confirms it */
-          if (!response.ok || !(res.success === true || res.success === 'true')) {
+          var needsActivation = res && typeof res.message === 'string' && /activat/i.test(res.message);
+          if (!response.ok || needsActivation || !(res.success === true || res.success === 'true')) {
             if (window.console) console.error('Enquiry form: delivery not confirmed', response.status, res && res.message);
             throw new Error('Form submission failed');
           }
