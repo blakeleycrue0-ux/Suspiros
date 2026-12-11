@@ -174,7 +174,7 @@
     });
   });
 
-  /* Enquiry form (AJAX POST to FormSubmit, delivered to the admissions inbox) */
+  /* Enquiry form (Netlify Forms: POST to /, submissions appear in the Netlify dashboard) */
   var form = document.getElementById('enquiryForm');
   if (form) {
     var success = document.getElementById('formSuccess');
@@ -193,21 +193,17 @@
       }
       var submitBtn = form.querySelector('button[type="submit"]');
       submitBtn.disabled = true;
-      var payload = {};
-      new FormData(form).forEach(function (v, k) { payload[k] = v; });
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
       }).then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (res) {
-          /* Success only if FormSubmit explicitly confirms it */
-          var needsActivation = res && typeof res.message === 'string' && /activat/i.test(res.message);
-          if (!response.ok || needsActivation || !(res.success === true || res.success === 'true')) {
-            if (window.console) console.error('Enquiry form: delivery not confirmed', response.status, res && res.message);
-            throw new Error('Form submission failed');
-          }
-        });
+        /* Success only if Netlify accepts the submission */
+        if (!response.ok) {
+          if (window.console) console.error('Enquiry form: delivery not confirmed', response.status);
+          throw new Error('Form submission failed');
+        }
       }).then(function () {
         form.style.display = 'none';
         success.classList.add('is-visible');
