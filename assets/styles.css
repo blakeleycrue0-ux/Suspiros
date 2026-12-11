@@ -145,6 +145,12 @@
   }
   .nav-logo img { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; transition: width 0.3s var(--ease), height 0.3s var(--ease); }
   header.is-scrolled .nav-logo img { width: 52px; height: 52px; }
+  .nav-logo .logo-white { display: none; }
+  /* white logo only while the header floats over the hero photo */
+  body.hero-page header:not(.is-scrolled) .nav-logo .logo-white { display: block; }
+  body.hero-page header:not(.is-scrolled) .nav-logo .logo-color { display: none; }
+  body.hero-page.menu-open header .nav-logo .logo-white { display: none; }
+  body.hero-page.menu-open header .nav-logo .logo-color { display: block; }
 
   .nav-actions { display: flex; align-items: center; gap: 0.9rem; }
 
