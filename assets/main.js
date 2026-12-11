@@ -14,9 +14,10 @@
     });
   }
 
-  /* Cookie notice */
+  /* Cookie notice (accept or decline; declining stops saving the language choice) */
   var cookieBanner = document.getElementById('cookieBanner');
   var cookieAccept = document.getElementById('cookieAccept');
+  var cookieDecline = document.getElementById('cookieDecline');
   if (cookieBanner && cookieAccept) {
     try {
       if (!localStorage.getItem('suspiros-cookie-ack')) {
@@ -26,11 +27,16 @@
         }, 1200);
       }
     } catch (err) {}
-    cookieAccept.addEventListener('click', function () {
+    var closeCookie = function (choice) {
       cookieBanner.classList.remove('is-visible');
       document.body.classList.remove('cookie-open');
-      try { localStorage.setItem('suspiros-cookie-ack', '1'); } catch (err) {}
-    });
+      try {
+        localStorage.setItem('suspiros-cookie-ack', choice);
+        if (choice === 'no') localStorage.removeItem('suspiros-lang');
+      } catch (err) {}
+    };
+    cookieAccept.addEventListener('click', function () { closeCookie('1'); });
+    if (cookieDecline) cookieDecline.addEventListener('click', function () { closeCookie('no'); });
   }
 
   /* Floating CTA visibility */
@@ -87,6 +93,34 @@
         document.body.style.overflow = '';
       });
     });
+  }
+
+  /* Hero slider */
+  var slider = document.getElementById('heroSlider');
+  if (slider) {
+    var slides = slider.querySelectorAll('.hero-slide');
+    var dots = slider.querySelectorAll('.hero-dot');
+    var current = 0, timer = null;
+    var show = function (n) {
+      current = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === current); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === current); });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
+    var start = function () { stop(); if (!reduceMotion) timer = setInterval(function () { show(current + 1); }, 7000); };
+    slider.querySelector('.hero-prev').addEventListener('click', function () { show(current - 1); start(); });
+    slider.querySelector('.hero-next').addEventListener('click', function () { show(current + 1); start(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(Number(d.getAttribute('data-go'))); start(); }); });
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    var x0 = null;
+    slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); start(); }
+    });
+    start();
   }
 
   /* Mouse-follow hero parallax */
