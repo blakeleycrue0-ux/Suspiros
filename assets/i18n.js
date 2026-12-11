@@ -110,9 +110,8 @@ var I18N = {
     'home.cta.button': 'Contact Us',
 
     'page.how.eyebrow': 'How We Work',
-    'page.how.title': 'A clear, structured process.',
+    'page.how.title': 'The care behind every stay.',
     'page.how.lead': 'No two residents follow the same path, but every path is built on the same five foundations.',
-    'page.how.photoSoon': 'Team Photo Coming Soon',
     'page.how.q1': 'Medically Supervised Detox',
     'page.how.a1': 'A clinician manages your physical stabilisation safely, around the clock, before therapeutic work begins. Nothing is rushed, and nothing is left unsupervised.',
     'page.how.q2': 'A Personalised Treatment Plan',
@@ -443,9 +442,8 @@ var I18N = {
     'home.cta.button': 'Contáctanos',
 
     'page.how.eyebrow': 'Cómo Trabajamos',
-    'page.how.title': 'Un proceso claro y estructurado.',
+    'page.how.title': 'El cuidado detrás de cada estancia.',
     'page.how.lead': 'Ningún residente sigue el mismo camino, pero todos los caminos se construyen sobre los mismos cinco pilares.',
-    'page.how.photoSoon': 'Foto del Equipo Próximamente',
     'page.how.q1': 'Desintoxicación con Supervisión Médica',
     'page.how.a1': 'Un médico gestiona tu estabilización física con seguridad, las 24 horas, antes de comenzar el trabajo terapéutico. Nada se precipita, y nada queda sin supervisión.',
     'page.how.q2': 'Un Plan de Tratamiento Personalizado',
