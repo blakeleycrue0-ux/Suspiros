@@ -1130,3 +1130,8 @@
   @media (max-width: 940px) { nav > .lang-toggle.lang-dd { display: none !important; } }
   body.menu-open .ask-open-nav { color: var(--text) !important; }
   .mobile-menu-actions .ask-open-mobile { flex: 0 0 100%; justify-content: flex-start; }
+
+  /* MADE-BY BADGE */
+  .made-by { display: flex; width: fit-content; align-items: center; gap: 0.55rem; margin: 1rem auto 0; padding: 0.3rem 0.85rem 0.3rem 0.35rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-size: 0.74rem; letter-spacing: 0.02em; text-decoration: none; transition: border-color 0.3s, color 0.3s; }
+  .made-by img { width: 22px; height: 22px; border-radius: 50%; display: block; }
+  .made-by:hover { color: var(--text); border-color: var(--primary-dark); }
