@@ -25,9 +25,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/e3f2b0fb10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -225,6 +224,11 @@
         <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </div>
+    <ul class="footer-legal">
+      <li><a href="legal-notice.html" data-i18n="footer.legal">Legal notice</a></li>
+      <li><a href="privacy.html" data-i18n="footer.privacy">Privacy policy</a></li>
+      <li><a href="cookies.html" data-i18n="footer.cookies">Cookie policy</a></li>
+    </ul>
     <div class="footer-bottom" data-i18n="footer.copy">© 2026 Suspiros Rehabilitation, Palma de Mallorca. All rights reserved.</div>
   </div>
   <div class="footer-wordmark" aria-hidden="true">
@@ -259,6 +263,7 @@
   <div class="cookie-body">
     <h3 id="cookieTitle" data-i18n="cookie.title">A quick, honest note</h3>
     <p data-i18n="cookie.text">We only save your language choice so the site feels familiar when you come back. No tracking, no ads, nothing sold. Your call.</p>
+    <a class="cookie-more" href="cookies.html" data-i18n="cookie.more">Cookie policy</a>
     <div class="cookie-actions">
       <button type="button" class="btn-primary" id="cookieAccept"><span data-i18n="cookie.accept">Sounds good</span></button>
       <button type="button" class="cookie-decline" id="cookieDecline" data-i18n="cookie.decline">No, thanks</button>
