@@ -1131,6 +1131,32 @@
   body.menu-open .ask-open-nav { color: var(--text) !important; }
   .mobile-menu-actions .ask-open-mobile { flex: 0 0 100%; justify-content: flex-start; }
 
+  /* SERVICE PAGES */
+  .svc-section { padding-top: 1rem; }
+  .svc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: start; }
+  .svc-photo { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; position: sticky; top: 7rem; }
+  .svc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .svc-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text-secondary); margin: 0 0 1.2rem; }
+  .svc-points-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.3rem; margin: 2.4rem 0 1rem; }
+  .svc-points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .svc-points li { padding: 0.95rem 0 0.95rem 1.8rem; border-bottom: 1px solid var(--border); position: relative; color: var(--text); font-size: 1rem; }
+  .svc-points li::before { content: ''; position: absolute; left: 0.2rem; top: 1.45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-dark); }
+  @media (max-width: 900px) {
+    .svc-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .svc-photo { position: static; aspect-ratio: 16 / 10; }
+  }
+
+  /* ASK PANEL: side drawer on desktop, full screen on phones */
+  .ask-backdrop { background: rgba(33, 36, 31, 0.28); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .ask-card {
+    position: absolute; top: 0; right: 0; bottom: 0; margin: 0; width: min(440px, 100%); max-width: none; max-height: none;
+    border-radius: 0; padding: 2.4rem 2rem 2rem; box-shadow: -24px 0 60px rgba(33, 36, 31, 0.18);
+    animation: askSlide 0.4s var(--ease);
+  }
+  @keyframes askSlide { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ask-go { width: 86px; height: 52px; border-radius: 999px; }
+  .ask-title { margin-bottom: 1.3rem; }
+  @media (max-width: 640px) { .ask-card { width: 100%; padding: 2rem 1.25rem 1.5rem; } }
   /* MADE-BY BADGE */
   .made-by { display: flex; width: fit-content; align-items: center; gap: 0.55rem; margin: 1rem auto 0; padding: 0.3rem 0.85rem 0.3rem 0.35rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-size: 0.74rem; letter-spacing: 0.02em; text-decoration: none; transition: border-color 0.3s, color 0.3s; }
   .made-by img { width: 22px; height: 22px; border-radius: 50%; display: block; }

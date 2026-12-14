@@ -7,6 +7,10 @@
     { url: 'team.html', label: function (d) { return d['nav.team']; } },
     { url: 'life.html', label: function (d) { return d['nav.life']; } },
     { url: 'family.html', label: function (d) { return d['nav.family']; } },
+    { url: 'detox.html', label: function (d) { return d['svc.detox.title']; } },
+    { url: 'alcohol.html', label: function (d) { return d['svc.alcohol.title']; } },
+    { url: 'drugs.html', label: function (d) { return d['svc.drugs.title']; } },
+    { url: 'aftercare.html', label: function (d) { return d['svc.aftercare.title']; } },
     { url: 'faq.html', label: function (d) { return d['nav.faq']; } },
     { url: 'contact.html', label: function (d) { return d['nav.contact']; } },
     { url: 'legal-notice.html', label: function (d) { return d['footer.legal']; } },
@@ -16,21 +20,15 @@
   ];
 
   var UI = {
-    en: { open: 'Ask us', title: 'Ask us a question', ph: 'Type your question…', hint: 'We only answer with what is written on this website, and we show you where to read more.', none: 'We could not find that on our website. Please contact us and we will answer you personally.', contact: 'Contact us', read: 'Read more', loading: 'Searching…', urgent: 'If this is an emergency, call 112.', tryLabel: 'Try asking', s: ['Is it confidential?', 'How long does treatment last?', 'Can my family visit?'], found: 'This is what our website says' },
-    es: { open: 'Pregúntanos', title: 'Haznos una pregunta', ph: 'Escribe tu pregunta…', hint: 'Solo respondemos con lo que está escrito en esta web, y te mostramos dónde leer más.', none: 'No hemos encontrado eso en nuestra web. Escríbenos y te responderemos personalmente.', contact: 'Contactar', read: 'Leer más', loading: 'Buscando…', urgent: 'Si es una emergencia, llama al 112.', tryLabel: 'Prueba a preguntar', s: ['¿Es confidencial?', '¿Cuánto dura el tratamiento?', '¿Puede visitarme mi familia?'], found: 'Esto dice nuestra web' },
-    de: { open: 'Frag uns', title: 'Stell uns eine Frage', ph: 'Schreibe deine Frage…', hint: 'Wir antworten nur mit dem, was auf dieser Website steht, und zeigen dir, wo du mehr lesen kannst.', none: 'Dazu haben wir auf unserer Website nichts gefunden. Bitte kontaktiere uns, wir antworten dir persönlich.', contact: 'Kontakt aufnehmen', read: 'Weiterlesen', loading: 'Suche läuft…', urgent: 'Im Notfall wähle die 112.', tryLabel: 'Probiere zum Beispiel', s: ['Ist das vertraulich?', 'Wie lange dauert die Behandlung?', 'Kann meine Familie mich besuchen?'], found: 'Das steht auf unserer Website' },
-    fr: { open: 'Posez-nous une question', title: 'Posez-nous une question', ph: 'Écrivez votre question…', hint: 'Nous ne répondons qu’avec ce qui est écrit sur ce site, et nous vous indiquons où en lire davantage.', none: 'Nous n’avons pas trouvé cela sur notre site. Contactez-nous et nous vous répondrons personnellement.', contact: 'Nous contacter', read: 'En savoir plus', loading: 'Recherche…', urgent: 'En cas d’urgence, appelez le 112.', tryLabel: 'Essayez par exemple', s: ['Est-ce confidentiel ?', 'Combien de temps dure le traitement ?', 'Ma famille peut-elle me rendre visite ?'], found: 'Voici ce que dit notre site' },
-    it: { open: 'Chiedici', title: 'Facci una domanda', ph: 'Scrivi la tua domanda…', hint: 'Rispondiamo solo con ciò che è scritto in questo sito e ti mostriamo dove leggere di più.', none: 'Non abbiamo trovato questa informazione sul nostro sito. Contattaci e ti risponderemo personalmente.', contact: 'Contattaci', read: 'Leggi di più', loading: 'Ricerca in corso…', urgent: 'In caso di emergenza, chiama il 112.', tryLabel: 'Prova a chiedere', s: ['È riservato?', 'Quanto dura il trattamento?', 'La mia famiglia può farmi visita?'], found: 'Ecco cosa dice il nostro sito' },
-    ca: { open: 'Pregunta’ns', title: 'Fes-nos una pregunta', ph: 'Escriu la teva pregunta…', hint: 'Només responem amb el que hi ha escrit en aquest web, i et mostrem on pots llegir-ne més.', none: 'No hem trobat això al nostre web. Contacta amb nosaltres i et respondrem personalment.', contact: 'Contacta’ns', read: 'Llegeix-ne més', loading: 'Cercant…', urgent: 'Si és una emergència, truca al 112.', tryLabel: 'Prova de preguntar', s: ['És confidencial?', 'Quant dura el tractament?', 'La meva família em pot visitar?'], found: 'Això diu el nostre web' }
+    en: { open: 'Search', title: 'Search', ph: 'What are you looking for?', none: 'We could not find anything about that. Get in touch and we will help you directly.', contact: 'Contact us', read: 'Read more', loading: 'Searching…', urgent: 'If this is an emergency, call 112.', tryLabel: 'Popular', s: ['Is it confidential?', 'How long does treatment last?', 'Can my family visit?'] },
+    es: { open: 'Buscar', title: 'Buscar', ph: '¿Qué estás buscando?', none: 'No hemos encontrado nada sobre eso. Escríbenos y te ayudamos directamente.', contact: 'Contactar', read: 'Leer más', loading: 'Buscando…', urgent: 'Si es una emergencia, llama al 112.', tryLabel: 'Frecuentes', s: ['¿Es confidencial?', '¿Cuánto dura el tratamiento?', '¿Puede visitarme mi familia?'] },
+    de: { open: 'Suche', title: 'Suche', ph: 'Wonach suchst du?', none: 'Dazu haben wir nichts gefunden. Melde dich bei uns, wir helfen dir direkt weiter.', contact: 'Kontakt aufnehmen', read: 'Weiterlesen', loading: 'Suche läuft…', urgent: 'Im Notfall wähle die 112.', tryLabel: 'Häufig gesucht', s: ['Ist das vertraulich?', 'Wie lange dauert die Behandlung?', 'Kann meine Familie mich besuchen?'] }
   };
 
   var STOP = {};
   ('the and for are but not you your yours our ours his her its they them their what which who whom whose when where why how can could will would shall should may might must does did doing have has had having this that these those there here with without from into onto about over under than then too very just also any some such only own same more most much many other another each every been being was were get got let its yes no one two ' +
    'que los las del por con para una uno unos unas como mas pero sus les nos hay son ser esta este esto estos estas ese eso esas esos cual cuales quien cuando donde porque cuanto cuanta tiene tienen puede pueden puedo hace hacer ' +
-   'der die das den dem des und oder aber nicht mit von für auf ist sind war wird werden kann können ich du er sie wir ihr was wie wann wo warum welche ein eine einen einem einer eines auch noch schon nur sehr ' +
-   'les des une aux dans sur pour avec sans est sont etre avoir peut peuvent que qui quoi quand comment pourquoi quel quelle quels quelles vous nous ils elles votre vos notre nos mon ma mes ' +
-   'gli dei delle degli della dello nel nella sono essere ha hanno puo possono che chi cosa quando come dove perche quale quali anche molto tutto tutti una uno ' +
-   'els les dels amb per una uns unes com mes pero seus seves hi ha son esser aquest aquesta aixo que qui quan on perque quin quina pots pot poden ').split(' ').forEach(function (w) { if (w) STOP[w] = 1; });
+   'der die das den dem des und oder aber nicht mit von für auf ist sind war wird werden kann können ich du er sie wir ihr was wie wann wo warum welche ein eine einen einem einer eines auch noch schon nur sehr ').split(' ').forEach(function (w) { if (w) STOP[w] = 1; });
 
   var cache = {};           // lang -> promise of chunk list
   var panel, input, results, lastLang;
@@ -158,7 +156,7 @@
         results.innerHTML = '<div class="ask-none"><p>' + esc(u.none) + '</p><a class="btn-primary ask-contact" href="contact.html">' + esc(u.contact) + '</a><p class="ask-urgent">' + esc(u.urgent) + '</p></div>';
         return;
       }
-      results.innerHTML = '<p class="ask-found">' + esc(u.found) + '</p>' + found.map(function (c, i) {
+      results.innerHTML = found.map(function (c, i) {
         return '<article class="ask-result"><span class="ask-page">' + esc(c.label) + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(snippet(c.text, i === 0 ? 420 : 240)) + '</p><a href="' + esc(c.url) + '">' + esc(u.read) + ' <span aria-hidden="true">→</span></a></article>';
       }).join('');
     });
@@ -168,7 +166,6 @@
     var u = UI[lang()];
     panel.querySelector('.ask-title').textContent = u.title;
     input.placeholder = u.ph;
-    panel.querySelector('.ask-hint').textContent = u.hint;
     panel.querySelector('.ask-try').textContent = u.tryLabel;
     var chips = panel.querySelectorAll('.ask-chip');
     u.s.forEach(function (s, i) { chips[i].textContent = s; });
@@ -212,7 +209,6 @@
       '<button type="button" class="ask-close" aria-label="×">&times;</button>' +
       '<h2 class="ask-title"></h2>' +
       '<form class="ask-form" autocomplete="off"><input type="text" class="ask-input" maxlength="200" aria-label="Question"><button type="submit" class="ask-go" aria-label="Search">' + icon + '</button></form>' +
-      '<p class="ask-hint"></p>' +
       '<div class="ask-suggest"><span class="ask-try"></span><div><button type="button" class="ask-chip"></button><button type="button" class="ask-chip"></button><button type="button" class="ask-chip"></button></div></div>' +
       '<div class="ask-results" aria-live="polite"></div></div>';
     document.body.appendChild(panel);
