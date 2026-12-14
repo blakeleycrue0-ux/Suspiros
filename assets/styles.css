@@ -1157,3 +1157,7 @@
   .ask-go { width: 86px; height: 52px; border-radius: 999px; }
   .ask-title { margin-bottom: 1.3rem; }
   @media (max-width: 640px) { .ask-card { width: 100%; padding: 2rem 1.25rem 1.5rem; } }
+  /* MADE-BY BADGE */
+  .made-by { display: flex; width: fit-content; align-items: center; gap: 0.55rem; margin: 1rem auto 0; padding: 0.3rem 0.85rem 0.3rem 0.35rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-size: 0.74rem; letter-spacing: 0.02em; text-decoration: none; transition: border-color 0.3s, color 0.3s; }
+  .made-by img { width: 22px; height: 22px; border-radius: 50%; display: block; }
+  .made-by:hover { color: var(--text); border-color: var(--primary-dark); }
